@@ -16,15 +16,16 @@ import { runPlannerTurn } from "@/lib/server/agent/run-turn";
 import { createPlannerTools } from "@/lib/server/agent/tool-registry";
 import { patchSettings } from "@/lib/server/settings";
 
-const dir = path.resolve(__dirname, "../../../packages/agent/golden");
+// GOLDEN_DIR: comma-separated folders under packages/agent (default "golden").
+const dirs = (process.env.GOLDEN_DIR ?? "golden").split(",").map(d => path.resolve(__dirname, "../../../packages/agent", d.trim()));
 const only = (process.env.GOLDEN_ONLY ?? "").split(",").map(s => s.trim()).filter(Boolean);
-const fixtures: GoldenFixture[] = readdirSync(dir)
-  .filter(f => f.endsWith(".json"))
-  .map(f => goldenFixtureSchema.parse(JSON.parse(readFileSync(path.join(dir, f), "utf8"))))
+const fixtures: GoldenFixture[] = dirs
+  .flatMap(dir => readdirSync(dir).filter(f => f.endsWith(".json")).map(f => path.join(dir, f)))
+  .map(f => goldenFixtureSchema.parse(JSON.parse(readFileSync(f, "utf8"))))
   .filter(f => !only.length || only.includes(f.id));
 
 const employee = { id: "E-AARAV", name: "Manager", role: "manager" as const, locationId: null, locationName: null, email: null, onShift: true };
-const report: { id: string; title: string; results: CheckResult[]; error?: string }[] = [];
+const report: { id: string; title: string; results: CheckResult[]; error?: string; tools?: string; seconds?: number; query?: string }[] = [];
 
 async function dataVersion(db: Db): Promise<number> {
   const [row] = await db.select({ v: settings.dataVersion }).from(settings).where(eq(settings.id, SETTINGS_ID));
@@ -97,8 +98,11 @@ describe("golden conversations (live model)", () => {
   for (const f of fixtures) {
     it(f.id, async () => {
       try {
-        const results = gradeTranscript(f, await play(f));
-        report.push({ id: f.id, title: f.title, results });
+        const started = Date.now();
+        const transcript = await play(f);
+        const results = gradeTranscript(f, transcript);
+        const tools = transcript.turns.flatMap(t => t.toolCalls.map(c => (c.isError ? `${c.name}✗` : c.name))).join(" → ") || "(none)";
+        report.push({ id: f.id, title: f.title, results, tools, seconds: Math.round((Date.now() - started) / 1000), query: f.turns[0]!.user });
         const failed = results.filter(r => !r.ok);
         expect(failed, failed.map(r => `${r.check}${r.detail ? ` (${r.detail})` : ""}`).join("\n")).toEqual([]);
       } catch (err) {
@@ -110,11 +114,11 @@ describe("golden conversations (live model)", () => {
 });
 
 afterAll(() => {
-  const lines = ["| Fixture | Result | Checks |", "|---|---|---|"];
+  const lines = ["| Fixture | Query | Tools called (✗ = tool error) | Time | Result | Checks |", "|---|---|---|---|---|---|"];
   for (const r of report) {
     const failed = r.results.filter(c => !c.ok);
     const ok = !r.error && failed.length === 0;
-    lines.push(`| ${r.id} | ${ok ? "PASS" : "FAIL"} | ${r.error ? `error: ${r.error}` : `${r.results.length - failed.length}/${r.results.length}${failed.length ? "; failed: " + failed.map(c => c.check).join("; ") : ""}`} |`);
+    lines.push(`| ${r.id} | ${r.query ?? ""} | ${r.tools ?? ""} | ${r.seconds ?? "?"} s | ${ok ? "PASS" : "FAIL"} | ${r.error ? `error: ${r.error}` : `${r.results.length - failed.length}/${r.results.length}${failed.length ? "; failed: " + failed.map(c => c.check).join("; ") : ""}`} |`);
   }
   const out = lines.join("\n");
   console.log("\n" + out + "\n");

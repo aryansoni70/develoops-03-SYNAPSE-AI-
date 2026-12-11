@@ -10,6 +10,8 @@ const nextConfig: NextConfig = {
   serverExternalPackages: ["@electric-sql/pglite"],
   turbopack: { root: workspaceRoot },
   devIndicators: false,
+  // Lets phones/other devices on the LAN use the dev server (HMR websocket).
+  allowedDevOrigins: ["192.168.*.*", "10.*.*.*", "172.16.*.*"],
   outputFileTracingRoot: workspaceRoot,
 };
 
