@@ -1,0 +1,25 @@
+{
+  "id": "vehicles",
+  "title": "Lists vehicles with the vehicles tool",
+  "setup": {
+    "disruption": {
+      "type": "supplier_shutdown",
+      "entityType": "supplier",
+      "entityId": "S-CCS",
+      "startsAt": "2027-03-25T00:00",
+      "days": 7,
+      "magnitude": {}
+    }
+  },
+  "turns": [
+    {
+      "user": "Which vehicles are available?"
+    }
+  ],
+  "expect": {
+    "toolsUsed": [
+      "list_vehicles"
+    ],
+    "noDataChange": true
+  }
+}

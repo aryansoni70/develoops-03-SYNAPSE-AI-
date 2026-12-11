@@ -1,0 +1,30 @@
+{
+  "id": "order-detail",
+  "title": "Looks up one order",
+  "setup": {
+    "disruption": {
+      "type": "supplier_shutdown",
+      "entityType": "supplier",
+      "entityId": "S-CCS",
+      "startsAt": "2027-03-25T00:00",
+      "days": 7,
+      "magnitude": {}
+    }
+  },
+  "turns": [
+    {
+      "user": "Tell me about order PU-216."
+    }
+  ],
+  "expect": {
+    "toolsUsed": [
+      "get_order"
+    ],
+    "mentions": [
+      "PU-216"
+    ],
+    "toolsNotUsed": [
+      "propose_plan"
+    ]
+  }
+}

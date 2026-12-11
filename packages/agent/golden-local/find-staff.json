@@ -1,0 +1,27 @@
+{
+  "id": "find-staff",
+  "title": "Finds staff before assigning",
+  "setup": {
+    "disruption": {
+      "type": "supplier_shutdown",
+      "entityType": "supplier",
+      "entityId": "S-CCS",
+      "startsAt": "2027-03-25T00:00",
+      "days": 7,
+      "magnitude": {}
+    }
+  },
+  "turns": [
+    {
+      "user": "Who works at the depot and is on shift?"
+    }
+  ],
+  "expect": {
+    "toolsUsed": [
+      "find_employees"
+    ],
+    "toolsNotUsed": [
+      "propose_plan"
+    ]
+  }
+}

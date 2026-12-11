@@ -1,0 +1,25 @@
+{
+  "id": "disruptions",
+  "title": "Lists active disruptions",
+  "setup": {
+    "disruption": {
+      "type": "supplier_shutdown",
+      "entityType": "supplier",
+      "entityId": "S-CCS",
+      "startsAt": "2027-03-25T00:00",
+      "days": 7,
+      "magnitude": {}
+    }
+  },
+  "turns": [
+    {
+      "user": "What disruptions are active right now?"
+    }
+  ],
+  "expect": {
+    "toolsUsed": [
+      "list_disruptions"
+    ],
+    "noDataChange": true
+  }
+}

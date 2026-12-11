@@ -1,0 +1,25 @@
+{
+  "id": "stock-timeline",
+  "title": "Reads a stock timeline",
+  "setup": {
+    "disruption": {
+      "type": "supplier_shutdown",
+      "entityType": "supplier",
+      "entityId": "S-CCS",
+      "startsAt": "2027-03-25T00:00",
+      "days": 7,
+      "magnitude": {}
+    }
+  },
+  "turns": [
+    {
+      "user": "Show me the stock timeline for the depot."
+    }
+  ],
+  "expect": {
+    "toolsUsed": [
+      "get_stock_timeline"
+    ],
+    "noDataChange": true
+  }
+}

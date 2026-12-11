@@ -1,0 +1,25 @@
+{
+  "id": "list-options",
+  "title": "Lists backup options with the options tool",
+  "setup": {
+    "disruption": {
+      "type": "supplier_shutdown",
+      "entityType": "supplier",
+      "entityId": "S-CCS",
+      "startsAt": "2027-03-25T00:00",
+      "days": 7,
+      "magnitude": {}
+    }
+  },
+  "turns": [
+    {
+      "user": "Which backup options do we have?"
+    }
+  ],
+  "expect": {
+    "toolsUsed": [
+      "list_options"
+    ],
+    "noDataChange": true
+  }
+}

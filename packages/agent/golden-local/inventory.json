@@ -1,0 +1,25 @@
+{
+  "id": "inventory",
+  "title": "Reads stock with the inventory tool",
+  "setup": {
+    "disruption": {
+      "type": "supplier_shutdown",
+      "entityType": "supplier",
+      "entityId": "S-CCS",
+      "startsAt": "2027-03-25T00:00",
+      "days": 7,
+      "magnitude": {}
+    }
+  },
+  "turns": [
+    {
+      "user": "How much stock is at each location right now?"
+    }
+  ],
+  "expect": {
+    "toolsUsed": [
+      "get_inventory"
+    ],
+    "noDataChange": true
+  }
+}
