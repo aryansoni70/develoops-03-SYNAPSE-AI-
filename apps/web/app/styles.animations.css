@@ -1,0 +1,187 @@
+/*
+ * Adapted from getnao/nao, apps/frontend/src/styles.animations.css
+ * Audited revision: 75476abf48a48de28bdd707d2dd3213a277b4aa2
+ * Copyright 2025 nao Labs; Apache-2.0. See /licenses/NAO-APACHE-2.0.txt
+ *
+ * Nao logo/Nyan-cat effects and confetti are intentionally excluded. These
+ * generic utilities are used only by Aceraa-owned UI states and components.
+ */
+
+@theme inline {
+  --motion-fast: 120ms;
+  --motion-standard: 200ms;
+  --motion-slow: 300ms;
+  --translate-size: 2px;
+  --animation-duration: 0.2s;
+  --animation-curve: cubic-bezier(0.7, 0, 0, 0.7);
+
+  --animate-fade-in: fade-in var(--animation-duration) var(--animation-curve) both;
+  --animate-fade-out: fade-out var(--animation-duration) var(--animation-curve) both;
+  --animate-fade-in-up: fade-in-up var(--animation-duration) var(--animation-curve) both;
+  --animate-fade-out-down: fade-out-down var(--animation-duration) var(--animation-curve) both;
+  --animate-fade-in-down: fade-in-down var(--animation-duration) var(--animation-curve) both;
+  --animate-fade-out-up: fade-out-up var(--animation-duration) var(--animation-curve) both;
+
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --animate-rise: rise 420ms var(--ease-out-soft) backwards;
+  --animate-pop: pop 320ms var(--ease-spring) backwards;
+}
+
+@keyframes rise {
+  0% {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+@keyframes pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+}
+
+@utility stagger-children {
+  & > * {
+    animation: var(--animate-rise);
+  }
+  & > :nth-child(2) {
+    animation-delay: 40ms;
+  }
+  & > :nth-child(3) {
+    animation-delay: 80ms;
+  }
+  & > :nth-child(4) {
+    animation-delay: 120ms;
+  }
+  & > :nth-child(5) {
+    animation-delay: 160ms;
+  }
+  & > :nth-child(6) {
+    animation-delay: 200ms;
+  }
+  & > :nth-child(n + 7) {
+    animation-delay: 240ms;
+  }
+}
+
+[data-slot='button'] > .lucide-check {
+  animation: var(--animate-pop);
+}
+
+@keyframes fade-in {
+  0% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+@keyframes fade-out {
+  0% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+@keyframes fade-in-up {
+  0% { opacity: 0; transform: translateY(var(--translate-size)); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fade-out-down {
+  0% { opacity: 1; transform: translateY(0); }
+  100% { opacity: 0; transform: translateY(var(--translate-size)); }
+}
+
+@keyframes fade-in-down {
+  0% { opacity: 0; transform: translateY(calc(-1 * var(--translate-size))); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fade-out-up {
+  0% { opacity: 1; transform: translateY(0); }
+  100% { opacity: 0; transform: translateY(calc(-1 * var(--translate-size))); }
+}
+
+@utility text-shimmer {
+  color: transparent;
+  background-clip: text !important;
+  animation: shimmer 1.5s linear infinite;
+  background:
+    radial-gradient(circle at center, rgba(255, 255, 255, 0.8), transparent) -200% 50% / 200% 100% no-repeat,
+    var(--color-muted-foreground);
+
+  &:is(.dark *) {
+    background:
+      radial-gradient(circle at center, rgb(0 0 0 / 80), transparent) -200% 50% / 200% 100% no-repeat,
+      var(--color-muted-foreground);
+  }
+}
+
+@keyframes shimmer {
+  0% { background-position: 200% 0%; }
+  100% { background-position: -200% 0%; }
+}
+
+.thumb-up-pop {
+  transform-origin: bottom left;
+  animation: thumb-up-pop 600ms cubic-bezier(0.3, 1.4, 0.5, 1) both;
+}
+
+@keyframes thumb-up-pop {
+  0% { transform: scale(1) rotate(0deg) translateY(0); }
+  35% { transform: scale(1.35) rotate(-18deg) translateY(-3px); }
+  60% { transform: scale(1.1) rotate(6deg) translateY(0); }
+  100% { transform: scale(1) rotate(0deg) translateY(0); }
+}
+
+.thumb-down-pop {
+  transform-origin: top left;
+  animation: thumb-down-pop 600ms cubic-bezier(0.3, 1.4, 0.5, 1) both;
+}
+
+@keyframes thumb-down-pop {
+  0% { transform: scale(1) rotate(0deg) translateY(0); }
+  35% { transform: scale(1.35) rotate(18deg) translateY(3px); }
+  60% { transform: scale(1.1) rotate(-6deg) translateY(0); }
+  100% { transform: scale(1) rotate(0deg) translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .thumb-up-pop,
+  .thumb-down-pop,
+  .animate-rise,
+  .stagger-children > *,
+  [data-slot='button'] > .lucide-check {
+    animation: none;
+  }
+}
+
+
+/* Nao-derived composer focus outline. The SVG geometry is measured by ChatInputAnimatedBorder. */
+@keyframes chat-input-border-draw {
+  from { stroke-dashoffset: 100; }
+  to { stroke-dashoffset: 0; }
+}
+
+.chat-input-border-path {
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  animation: chat-input-border-draw 1.2s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+.chat-input-border-stop {
+  transition: stop-color 0.3s ease, stop-opacity 0.3s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chat-input-border-path {
+    animation: none;
+    stroke-dasharray: none;
+    stroke-dashoffset: 0;
+  }
+
+  .text-shimmer {
+    animation: none;
+    color: var(--color-muted-foreground);
+    background: none !important;
+    -webkit-text-fill-color: currentColor;
+  }
+}
