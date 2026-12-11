@@ -56,6 +56,17 @@ export function mapNebiusReasoning(options: { reasoning: LanguageModelCallOption
   }
 }
 
+/** Ollama on this PC (OpenAI-compatible). Override with OLLAMA_BASE_URL. */
+export const OLLAMA_BASE_URL = 'http://localhost:11434/v1';
+
+/**
+ * Local models answer slowly, so thinking stays off: Ollama accepts `reasoning_effort: "none"`
+ * on its OpenAI-compatible endpoint. Set OLLAMA_THINK=1 to let the model think.
+ */
+export function mapOllamaReasoning(): string | undefined {
+  return process.env.OLLAMA_THINK === '1' ? undefined : 'none';
+}
+
 /** Optional dependencies, injected in tests so no factory touches the network. */
 export interface LanguageModelDeps {
   createOpenAICompatible?: typeof createOpenAICompatible;
@@ -85,7 +96,19 @@ export function languageModel(role: Role, deps?: LanguageModelDeps, modelRefOver
   const ref = modelRefOverride ?? modelRefFor(role);
   const { modelId } = parseModelRef(ref);
 
-  // gateway === 'nebius' (the only one wired; parseModelRef rejects others)
+  if (parseModelRef(ref).gateway === 'ollama') {
+    const ollama = (deps?.createOpenAICompatible ?? createOpenAICompatible)({
+      name: 'ollama',
+      baseURL: process.env.OLLAMA_BASE_URL || OLLAMA_BASE_URL,
+      // Ollama ignores the key; the SDK wants a non-empty string.
+      apiKey: 'ollama',
+      supportsStructuredOutputs: false,
+      includeUsage: true,
+    });
+    return ollama.languageModel(modelId, { mapReasoning: mapOllamaReasoning });
+  }
+
+  // gateway === 'nebius'
   const nebius = (deps?.createOpenAICompatible ?? createOpenAICompatible)({
     name: 'nebius',
     baseURL: NEBIUS_BASE_URL,

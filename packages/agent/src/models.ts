@@ -9,9 +9,9 @@
 
 export type ModelInput = 'text' | 'image' | 'pdf';
 
-export type Gateway = 'nebius';
+export type Gateway = 'nebius' | 'ollama';
 
-export const GATEWAYS: readonly Gateway[] = ['nebius'];
+export const GATEWAYS: readonly Gateway[] = ['nebius', 'ollama'];
 
 export interface ModelRef {
   gateway: Gateway;
@@ -76,19 +76,33 @@ export function parseModelRef(ref: string): ModelRef {
  * Estimated USD cost of one call from the registry price. Null when the model has no price.
  */
 export function estimateCostUsd(ref: string, tokensIn: number, tokensOut: number): number | null {
-  const price = REGISTRY.get(ref)?.price;
+  const price = lookup(ref)?.price;
   if (!price) return null;
   return (tokensIn * price.inPerM + tokensOut * price.outPerM) / 1_000_000;
 }
 
+/**
+ * Local models served by Ollama ("ollama:<tag>") are not listed one by one: any tag is accepted with
+ * conservative capabilities (tool calling on, no forced JSON schema) and zero price (it runs on this PC).
+ */
+function lookup(ref: string): ModelSpec | undefined {
+  const known = REGISTRY.get(ref);
+  if (known) return known;
+  const sep = ref.indexOf(':');
+  if (sep > 0 && ref.slice(0, sep) === 'ollama' && ref.length > sep + 1) {
+    return { ref: { gateway: 'ollama', modelId: ref.slice(sep + 1) }, inputs: ['text'], tools: true, json: false, maxOutput: 4096, latency: 'slow', price: { inPerM: 0, outPerM: 0 } };
+  }
+  return undefined;
+}
+
 /** Whether a model ref is registered with schema-constrained JSON output. Unknown models: false. */
 export function supportsSchemaOutput(ref: string): boolean {
-  return REGISTRY.get(ref)?.json ?? false;
+  return lookup(ref)?.json ?? false;
 }
 
 /** Look up a registered model by its "gateway:modelId" ref. Throws if unknown. */
 export function modelSpec(ref: string): ModelSpec {
-  const spec = REGISTRY.get(ref);
+  const spec = lookup(ref);
   if (!spec) {
     throw new Error(
       `Model "${ref}" is not in the model capability registry. Register it in packages/agent/src/models.ts ` +
@@ -163,7 +177,7 @@ export function assertRoleCapabilities(env: RoleConfig): void {
   ];
   for (const role of roles) {
     for (const ref of role.refs) {
-      const spec = REGISTRY.get(ref);
+      const spec = lookup(ref);
       if (!spec) {
         throw new Error(
           `Model "${ref}" configured for role "${role.name}" is not in the model capability registry. ` +
