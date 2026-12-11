@@ -8,7 +8,7 @@ Start the desk with Python 3.10 or newer.
 python -m http.server 8000 --bind 127.0.0.1
 ```
 
-Open [http://127.0.0.1:8000/](http://127.0.0.1:8000/). See [PS.md](PS.md) for the challenge and [START-HERE.md](START-HERE.md) for a short demo.
+Open [http://127.0.0.1:8000/](http://127.0.0.1:8000/). The TypeScript planner (Next.js + Drizzle, deployable to Vercel) is described in [DEPLOY.md](DEPLOY.md); its full design is in [docs/](docs/README.md). See [PS.md](PS.md) for the challenge and [START-HERE.md](START-HERE.md) for a short demo.
 
 ## What the desk keeps track of
 
