@@ -1,0 +1,22 @@
+{
+  "name": "save-the-orders",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@12.18.0",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "pnpm --filter @sto/web dev",
+    "build": "pnpm --filter @sto/web build",
+    "start": "pnpm --filter @sto/web start",
+    "typecheck": "pnpm -r --if-present typecheck",
+    "db:generate": "pnpm --filter @sto/db generate",
+    "db:setup": "pnpm --filter @sto/db run setup",
+    "test": "pnpm -r --if-present test"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.2",
+    "vitest": "^3.2.7"
+  }
+}

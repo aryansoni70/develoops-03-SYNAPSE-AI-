@@ -1,2 +1,17 @@
 __pycache__/
 out/
+node_modules/
+.next/
+.vercel/
+.pglite/
+.env
+.env.local
+*.tsbuildinfo
+next-env.d.ts
+
+# Large reference media (UI walkthrough video is 146 MB; above GitHub limits)
+docs/reference/*.mp4
+
+# Local model weights (large)
+ml/*.gguf
+ml/out/
