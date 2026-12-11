@@ -1,0 +1,14 @@
+# Import the fine-tuned model into Ollama:  ollama create synapse-writer -f ml/Modelfile
+# (put synapse-writer-q8_0.gguf from Colab next to this file first)
+FROM ./synapse-writer-q8_0.gguf
+
+TEMPLATE """{{- if .System }}<|im_start|>system
+{{ .System }}<|im_end|>
+{{ end }}{{- range .Messages }}<|im_start|>{{ .Role }}
+{{ .Content }}<|im_end|>
+{{ end }}<|im_start|>assistant
+"""
+PARAMETER stop "<|im_end|>"
+PARAMETER stop "<|endoftext|>"
+PARAMETER temperature 0
+PARAMETER num_ctx 2048

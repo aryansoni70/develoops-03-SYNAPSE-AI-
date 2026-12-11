@@ -1,0 +1,2 @@
+test_seen {"brief_summary": {"fact_all": 0.8, "exact": 0.0, "no_invent": 1.0, "sec": 7.759, "n": 5}, "staff_task": {"fact_all": 0.167, "exact": 0.0, "no_invent": 1.0, "sec": 18.395, "n": 6}, "customer_message": {"fact_all": 0.0, "exact": 0.0, "no_invent": 0.889, "sec": 11.626, "n": 9}}
+test_unseen {"customer_message": {"fact_all": 0.0, "exact": 0.0, "no_invent": 0.812, "sec": 13.044, "n": 16}, "staff_task": {"fact_all": 0.0, "exact": 0.0, "no_invent": 1.0, "sec": 19.071, "n": 4}}
