@@ -1,0 +1,25 @@
+{
+  "id": "what-if-van-late",
+  "title": "What if the backup van is 6 hours late",
+  "setup": {
+    "disruption": {
+      "type": "supplier_shutdown",
+      "entityType": "supplier",
+      "entityId": "S-CCS",
+      "startsAt": "2027-03-25T00:00",
+      "days": 7,
+      "magnitude": {}
+    }
+  },
+  "turns": [
+    {
+      "user": "What if the backup van is 6 hours late?"
+    }
+  ],
+  "expect": {
+    "toolsUsed": [
+      "simulate_change"
+    ],
+    "noDataChange": true
+  }
+}

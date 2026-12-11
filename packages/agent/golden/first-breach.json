@@ -1,0 +1,30 @@
+{
+  "id": "first-breach",
+  "title": "What breaks first after the pause",
+  "setup": {
+    "disruption": {
+      "type": "supplier_shutdown",
+      "entityType": "supplier",
+      "entityId": "S-CCS",
+      "startsAt": "2027-03-25T00:00",
+      "days": 7,
+      "magnitude": {}
+    }
+  },
+  "turns": [
+    {
+      "user": "What breaks first?"
+    }
+  ],
+  "expect": {
+    "toolsUsed": [
+      "get_risk_overview"
+    ],
+    "mentions": [
+      "PU-216",
+      "Rahul Industries",
+      "26 Mar",
+      "short 6"
+    ]
+  }
+}

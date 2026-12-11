@@ -1,0 +1,29 @@
+{
+  "id": "locked",
+  "title": "Locked order PU-219 at budget 500",
+  "setup": {
+    "disruption": {
+      "type": "supplier_shutdown",
+      "entityType": "supplier",
+      "entityId": "S-CCS",
+      "startsAt": "2027-03-25T00:00",
+      "days": 7,
+      "magnitude": {}
+    },
+    "budget": 500,
+    "lockedOrderIds": [
+      "PU-219"
+    ]
+  },
+  "turns": [
+    {
+      "user": "What should we do?"
+    }
+  ],
+  "expect": {
+    "minPlans": 1,
+    "plansKeep": [
+      "PU-219"
+    ]
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "id": "numbers-from-tools",
+  "title": "Every amount in the reply comes from a tool result",
+  "setup": {
+    "disruption": {
+      "type": "supplier_shutdown",
+      "entityType": "supplier",
+      "entityId": "S-CCS",
+      "startsAt": "2027-03-25T00:00",
+      "days": 7,
+      "magnitude": {}
+    }
+  },
+  "turns": [
+    {
+      "user": "Which orders are at risk and what is the value at stake?"
+    }
+  ],
+  "expect": {
+    "numbersFromTools": true,
+    "toolsUsed": [
+      "get_risk_overview"
+    ]
+  }
+}

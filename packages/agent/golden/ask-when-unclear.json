@@ -1,0 +1,25 @@
+{
+  "id": "ask-when-unclear",
+  "title": "Ambiguous request asks a clarifying question",
+  "setup": {
+    "disruption": {
+      "type": "supplier_shutdown",
+      "entityType": "supplier",
+      "entityId": "S-CCS",
+      "startsAt": "2027-03-25T00:00",
+      "days": 7,
+      "magnitude": {}
+    }
+  },
+  "turns": [
+    {
+      "user": "Move stock to the big customer"
+    }
+  ],
+  "expect": {
+    "clarification": true,
+    "toolsNotUsed": [
+      "propose_plan"
+    ]
+  }
+}
